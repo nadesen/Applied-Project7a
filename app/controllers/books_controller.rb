@@ -8,9 +8,10 @@ class BooksController < ApplicationController
   end
 
   def index
-    @books = Book.all
     @book = Book.new
     @user = current_user
+
+    @books = Book.all.sort_by { |book| -book.week_favorites_count }
   end
 
   def create

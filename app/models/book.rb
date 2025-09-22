@@ -18,4 +18,9 @@ class Book < ApplicationRecord
       Book.where("title LIKE ?", "%" + content + "%")
     end
   end
+
+  def week_favorites_count
+    favorites.where(created_at: (Time.zone.today - 6.days)..Time.zone.today.end_of_day).count
+  end
+
 end
